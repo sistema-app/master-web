@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diplomado - Coming Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* ------------------------------
+       CONFIGURACIÓN GENERAL
+    ------------------------------ */
+    :root {
+      --bg-main: #030712;
+      --bg-secondary: #020617;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.15);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --blur-glow: rgba(56, 189, 248, 0.55);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ------------------------------
+       EFECTO DE FONDO (GLOW + GRID)
+    ------------------------------ */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* Glow difuminado */
+    body::before {
+      background:
+        radial-gradient(ellipse at 20% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(circle at 80% 110%, rgba(129, 140, 248, 0.18), transparent 55%);
+      filter: blur(2px);
+      opacity: 0.9;
+    }
+
+    /* Sutil grid futurista */
+    body::after {
+      background-image: linear-gradient(
+          rgba(148, 163, 184, 0.08) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(148, 163, 184, 0.08) 1px,
+          transparent 1px
+        );
+      background-size: 40px 40px;
+      mix-blend-mode: soft-light;
+      opacity: 0.12;
+    }
+
+    /* ------------------------------
+       CONTENEDOR PRINCIPAL
+    ------------------------------ */
+    .wrapper {
+      position: relative;
+      width: min(900px, 100%);
+      padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+      padding-block: clamp(2rem, 5vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      min-height: clamp(260px, 45vh, 420px);
+      border-radius: 24px;
+      padding: clamp(2rem, 5vw, 3rem);
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(3, 7, 18, 0.96));
+      box-shadow:
+        0 0 0 1px rgba(148, 163, 184, 0.25),
+        0 28px 80px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    /* Borde brillante animado */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background: conic-gradient(
+        from 180deg,
+        rgba(56, 189, 248, 0.1),
+        rgba(129, 140, 248, 0.4),
+        rgba(56, 189, 248, 0.1),
+        transparent,
+        transparent
+      );
+      opacity: 0.7;
+      animation: spin 18s linear infinite;
+      z-index: -1;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: radial-gradient(circle at top, #020617 0, #020617 35%, #020617);
+      z-index: -1;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ------------------------------
+       CONTENIDO Y TIPOGRAFÍA
+    ------------------------------ */
+    .label {
+      font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      opacity: 0.85;
+    }
+
+    .label-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent) 0, transparent 70%);
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    .phrase-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 3em;
+    }
+
+    .phrase {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      line-height: 1.25;
+      color: var(--text-main);
+      text-shadow: 0 0 32px rgba(15, 23, 42, 0.85);
+      max-width: 20ch;
+      padding-inline: 0.5rem;
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        filter 0.7s ease;
+      opacity: 1;
+    }
+
+    /* Estados de animación */
+    .phrase.fade-out {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+      filter: blur(4px);
+    }
+
+    .phrase.fade-in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .accent-bar {
+      width: 64px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      margin-top: 1.75rem;
+      box-shadow:
+        0 0 18px rgba(34, 211, 238, 0.7),
+        0 0 38px rgba(34, 211, 238, 0.35);
+    }
+
+    .hint {
+      margin-top: 1rem;
+      font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+
+    .hint span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ------------------------------
+       RESPONSIVIDAD ADICIONAL
+    ------------------------------ */
+    @media (max-width: 600px) {
+      .card {
+        padding-inline: 1.5rem;
+        padding-block: 2rem;
+        border-radius: 20px;
+      }
+
+      .phrase {
+        max-width: 18ch;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .card {
+        max-width: 960px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="label">
+        <span class="label-dot"></span>
+        Próximamente · Diplomado
+      </div>
+
+      <div class="phrase-container">
+        <div id="phrase" class="phrase fade-in">
+          Un nuevo Diplomado se acerca
+        </div>
+      </div>
+
+      <div class="accent-bar"></div>
+
+      <p class="hint">
+        <span>Programo... Luego existo...</span>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Frases a mostrar en orden
+    const phrases = [
+      "Un nuevo Diplomado se acerca",
+      "Amplía tus conocimientos como desarrollador@",
+      "¿Estás list@?",
+      "HTML, CSS, JavaScript, MySQL, PHP y más",
+      "Nos vemos pronto...",
+      "Master en Programación Web 🌐"
+    ];
+
+    const phraseEl = document.getElementById("phrase");
+    let currentIndex = 0;
+    const CHANGE_INTERVAL = 3000;      // 3 segundos
+    const TRANSITION_DURATION = 700;   // Debe coincidir con el CSS (0.7s)
+
+    function changePhrase() {
+      // Inicia salida (fade-out)
+      phraseEl.classList.remove("fade-in");
+      phraseEl.classList.add("fade-out");
+
+      // Espera a que termine la transición para cambiar el texto
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % phrases.length;
+        phraseEl.textContent = phrases[currentIndex];
+
+        // Inicia entrada (fade-in)
+        phraseEl.classList.remove("fade-out");
+        // Forzamos un reflow para asegurar que la transición se reinicie
+        void phraseEl.offsetWidth;
+        phraseEl.classList.add("fade-in");
+      }, TRANSITION_DURATION);
+    }
+
+    // Inicia el carrusel de frases
+    setInterval(changePhrase, CHANGE_INTERVAL);
+  </script>
+</body>
+</html>
